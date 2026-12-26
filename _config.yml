@@ -68,9 +68,9 @@ netease_comment: false
 # Baidu Analytics
 # ba_track_id: [your track id]
 
-# Google Analytics
-ga_track_id: "UA-49627206-1" # Format: UA-xxxxxx-xx
-ga_domain: huangxuan.me
+# Google Analytics（未开通：申请到后填入；本主题内置的是旧版 UA 代码，GA4 需改模板）
+# ga_track_id:
+# ga_domain:
 
 # Sidebar settings
 sidebar: true # whether or not using Sidebar.
