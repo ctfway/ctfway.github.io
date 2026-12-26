@@ -7,7 +7,9 @@ author:     "CTF之路"
 header-img: "img/post-bg-2015.jpg"
 catalog: true
 tags:
-    - Meta
+    - Misc
+    - CTF
+    - SWPUCTF
 ---
 # 题目：
 西方的二进制数学的发明者莱布尼茨，从中国的八卦图当中受到启发，演绎并推论出了数学矩

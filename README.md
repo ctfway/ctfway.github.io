@@ -1,63 +1,51 @@
-[Hux Blog](https://huangxuan.me)
-================================
+# CTF之路
 
-> I never expected this to become popular.
+CTF 学习笔记与 writeup 博客：<https://ctfway.github.io>
 
-![](http://huangxuan.me/img/blog-desktop.jpg)
+记录 CTF 刷题过程中的思路与题解，目前主要方向为逆向（Reverse）、杂项（Misc），也在学习 Web 与 Pwn。
 
+## 技术栈
 
-[User Manual 👉](_doc/Manual.md)
---------------------------------------------------
+- [Jekyll](https://jekyllrb.com/) 静态站点生成
+- 主题基于 [Hux Blog](https://github.com/Huxpro/huxpro.github.io)（Apache-2.0）
+- [GitHub Actions](.github/workflows/jekyll.yml) 自动构建并部署到 GitHub Pages
 
-### Getting Started
+## 本地预览
 
-1. You will need [Ruby](https://www.ruby-lang.org/en/) and [Bundler](https://bundler.io/) to use [Jekyll](https://jekyllrb.com/). Following [Using Jekyll with Bundler](https://jekyllrb.com/tutorials/using-jekyll-with-bundler/) to fullfill the enviromental requirement.
-
-2. Installed dependencies in the `Gemfile`:
-
-```sh
-$ bundle install 
-```
-
-3. Serve the website (`localhost:4000` by default):
+需要 Ruby 与 Bundler：
 
 ```sh
-$ bundle exec jekyll serve  # alternatively, npm start
+bundle install
+bundle exec jekyll serve
 ```
 
-### Development (Build From Source)
+浏览器打开 <http://localhost:4000>。
 
-To modify the theme, you will need [Grunt](https://gruntjs.com/). There are numbers of tasks you can find in the `Gruntfile.js`, includes minifing JavaScript, compiling `.less` to `.css`, adding banners to keep the Apache 2.0 license intact, watching for changes, etc. 
+## 写文章
 
-Yes, they were inherited and are extremely old-fashioned. There is no modularization and transpilation, etc.
+在 `_posts/` 下新建 `YYYY-MM-DD-title.md`（或 `.markdown`）：
 
-Critical Jekyll-related code are located in `_include/` and `_layouts/`. Most of them are [Liquid](https://github.com/Shopify/liquid/wiki) templates.
+```yaml
+---
+layout: post
+title: "文章标题"
+subtitle: "副标题"
+date: 2026-01-01 10:00:00
+author: "CTF之路"
+header-img: "img/post-bg-2015.jpg"
+catalog: true
+tags:
+    - Reverse
+---
+```
 
-This theme uses the default code syntax highlighter of jekyll, [Rouge](http://rouge.jneen.net/), which is compatible with Pygments theme so just pick any pygments theme css (e.g. from [here](http://jwarby.github.io/jekyll-pygments-themes/languages/javascript.html) and replace the content of `highlight.less`.
+## 目录结构
 
+- `_posts/`：文章
+- `_layouts/`、`_includes/`：主题模板
+- `img/`、`css/`、`js/`：静态资源
+- `_config.yml`：站点配置
 
-### Interesting to know more? Checkout the [full user manual](_doc/Manual.md)!
+## 许可
 
-
-Other Resources
----------------
-
-Ports
-- [**Hexo**](https://github.com/Kaijun/hexo-theme-huxblog) by @kaijun
-- [**React-SSR**](https://github.com/LucasIcarus/huxpro.github.io/tree/ssr) by @LucasIcarus
-
-[Starter/Boilerplate](https://github.com/huxpro/huxblog-boilerplate)
-- Out of date. Helps wanted for updating it on par with the main repo
-
-Translation
-- [🇨🇳  中文文档（有点过时）](https://github.com/Huxpro/huxpro.github.io/blob/master/_doc/README.zh.md)
-
-
-License
--------
-
-Apache License 2.0.
-Copyright (c) 2015-present Huxpro
-
-Hux Blog is derived from [Clean Blog Jekyll Theme (MIT License)](https://github.com/BlackrockDigital/startbootstrap-clean-blog-jekyll/)
-Copyright (c) 2013-2016 Blackrock Digital LLC.
+主题与代码基于 [Hux Blog](https://github.com/Huxpro/huxpro.github.io)，遵循 Apache License 2.0，版权声明见 [LICENSE](LICENSE)。

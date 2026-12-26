@@ -7,7 +7,9 @@ author:     "CTF之路"
 header-img: "img/post-bg-2015.jpg"
 catalog: true
 tags:
-    - Meta
+    - Reverse
+    - CTF
+    - SWPUCTF
 ---
 
 # 【CTF新手村教程】[SWPUCTF 2021 新生赛]re2 一道简单的逆向题从F5到Flag的多解探秘
