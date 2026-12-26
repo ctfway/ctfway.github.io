@@ -59,7 +59,7 @@ kramdown:
       start_line: 1
 
 # Disqus settings
-disqus_username: hux
+disqus_username: ctfway # 占位：Disqus 站点短名，留空则不显示评论区
 
 # Netease settings
 netease_comment: false
