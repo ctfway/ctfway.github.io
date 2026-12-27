@@ -2,7 +2,7 @@
 layout:     post
 title:      "ctfway ctf之路"
 subtitle:   " [SWPUCTF 2021 新生赛]traditional writeup Blog"
-date:       2025-05-27 16:00:00
+date:       2025-05-27 16:00:00 +0800
 author:     "CTF之路"
 header-img: "img/post-bg-2015.jpg"
 catalog: true

@@ -2,7 +2,7 @@
 layout:     post
 title:      "没有源码的时候，怎么摸出一只 Java Bean"
 subtitle:   "一次不靠附件的 Java Web 黑盒记录"
-date:       2026-12-27 15:57:00
+date:       2026-12-27 15:57:00 +0800
 author:     "CTF之路"
 header-img: "img/post-bg-2015.jpg"
 catalog: true

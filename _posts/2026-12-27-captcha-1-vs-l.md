@@ -2,7 +2,7 @@
 layout:     post
 title:      "认不清 1 和 l 的时候，别用眼睛"
 subtitle:   "一次 20 关验证码的解题记录"
-date:       2026-12-27 17:01:00
+date:       2026-12-27 17:01:00 +0800
 author:     "CTF之路"
 header-img: "img/post-bg-2015.jpg"
 catalog: true
