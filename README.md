@@ -23,7 +23,7 @@ bundle exec jekyll serve
 
 ## 写文章
 
-在 `_posts/` 下新建 `YYYY-MM-DD-title.md`（或 `.markdown`）：
+在 `_posts/` 下新建 `YYYY-MM-DD-english-slug.md`（日期 + 英文短横线 slug，中文标题写在 `title` 字段）：
 
 ```yaml
 ---
