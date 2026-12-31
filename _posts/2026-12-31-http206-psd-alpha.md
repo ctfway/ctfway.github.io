@@ -1,7 +1,7 @@
 ---
 layout:     post
 title:      "把拆散的 zip 拼回来，再去 PSD 的透明度里找字"
-subtitle:   "MMACTF 2015 splitted：HTTP 206 分片重组与 PSD 通道解析"
+subtitle:   "HTTP 206 分片重组与 PSD 通道解析"
 date:       2026-12-31 21:18:00 +0800
 author:     "CTF之路"
 header-img: "img/post-bg-2015.jpg"
@@ -11,7 +11,7 @@ tags:
     - CTF
 ---
 
-一道老流量题，附件里除了 `splitted.pcap`，还躺着 `1.json`、`exp.py`、`flag.zip`、`flag.psd`。后四个是前人留下的解题痕迹，正好拿来对照验证，但真正要搞清楚的是：这堆分片怎么拼、flag 又藏在哪一层。
+一道老流量题，附件里除了抓包文件，还躺着 `1.json`、`exp.py`、`flag.zip`、`flag.psd`。后四个是前人留下的解题痕迹，正好拿来对照验证，但真正要搞清楚的是：这堆分片怎么拼、flag 又藏在哪一层。
 
 ## 流量里是 8 段 HTTP 206
 
