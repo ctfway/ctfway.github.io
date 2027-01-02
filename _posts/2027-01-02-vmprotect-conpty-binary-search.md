@@ -11,17 +11,11 @@ tags:
     - CTF
 ---
 
-一道 64 位 Windows 程序，打开后是 100 轮猜数：每轮目标在 0~100，8 次机会，反馈只有 `lower than my think` / `higher than my think` 两种。静态侧看不到任何明文字符串——连 `flag{` 都搜不到。这篇把两件事放一起写：怎么绕开加壳用交互二分通关，以及如果反过来正面练 VMProtect 脱壳，现在的工具与路线是什么。
+一道 64 位 Windows 程序，100 轮猜数，每轮目标 0~100、8 次机会，反馈只有 `lower than my think` / `higher than my think`。静态侧连 `flag{` 都搜不到。
 
-## 打开程序：先按正常人玩一遍
+## 先跑起来看
 
-拿到程序先别急着拖进 IDA，双击运行，第一屏是一行中文：
-
-```text
-请按任意键继续. . .
-```
-
-这是 `system("pause")`。按任意键后才真正进入游戏：
+双击打开，先卡在一行 `请按任意键继续. . .` 上。按一下键，屏幕才吐出两行英文：
 
 ```text
 Just a eazy game,guess what I am thinking in 100 rounds!
@@ -29,45 +23,15 @@ Each number is between 0 and 100,and in each round,you have 8 chance to try
 Round 1,please guess what i'm thinking:
 ```
 
-输入 `50` 回车，反馈长这样：
+随手敲了个 `50`，回过来是 `Your answer is lower than my think!Try again!`，下面还跟着 `You have 7 more chances!`，然后同一句提问又打印一遍。往大猜，提示就翻成 `higher than my think`；猜中时不报剩余次数，只给一句 `Good,you have guessed what I am thinking successfully!`，紧接着就是 `Round 2,please guess what i'm thinking:`。8 次全错则甩出 `Oops!You have used out your chance!`，末尾再来一次 pause。
 
-```text
-Round 1,please guess what i'm thinking:50
-Your answer is lower than my think!Try again!
-You have 7 more chances!
+规则一眼就懂，可 100 轮、每轮少说五六次，手敲不现实。第一反应是写个脚本代劳，把猜测从 stdin 灌进去、读 stdout 决定下一个数。结果一跑就懵了：程序根本不等你，8 次机会一口气判完直接退出，中间一句提示都读不到。退而求其次，把一整串数一次性喂进去碰运气，跑两遍输出还不一样——目标数是随机的，固定序列蒙不过去；但同一进程里反馈始终单调，说明每轮的数在进程内是定死的。
 
-Round 1,please guess what i'm thinking:
-```
-
-意思是「你猜的比我想的小」，下一手往大猜；反过来若提示 `higher than my think`，就往小猜。猜中时不再报剩余次数，而是直接过关：
-
-```text
-Round 1,please guess what i'm thinking:75
-Good,you have guessed what I am thinking successfully!
-Round 2,please guess what i'm thinking:
-```
-
-如果 8 次机会全用完：
-
-```text
-You have 0 more chances!
-
-Oops!You have used out your chance!
-请按任意键继续. . .
-```
-
-到这一步，正常人的探索路径基本是：
-
-1. 随手猜 50、25、75，确认反馈方向，看懂规则：0~100 的二分，每轮 8 次机会，共 100 轮。
-2. 手打几轮就发现太慢——100 轮 × 平均 6~7 次 ≈ 六七百次输入，自然会想写脚本自动交互。
-3. 用 `subprocess` 连上 stdin/stdout 一试，程序却一口气把 8 次机会判完并退出，中途读不到任何提示，脚本没法根据反馈调整下一次猜测。
-4. 退一步把整串猜测一次性喂进去碰运气，跑两次又发现同一串输入的结果不一样：目标数是随机的，固定序列蒙不过去；但同一进程内的反馈始终单调，说明每轮目标在进程内是固定的。
-
-所以这题肉眼看懂规则只要一分钟，门槛不在「猜数」，而在「怎么让程序一边跑一边把反馈交出来」。下面先看静态侧，再解决这个交互问题。
+那就先看看这程序到底是个什么壳。
 
 ## 先做静态观测：确认壳的类型
 
-不用急着上调试器，先解析 PE 头和节区熵，就能判断面对的是什么级别的保护：
+直接解析 PE 头和节区熵：
 
 | 项 | 实测值 | 含义 |
 |---|---|---|
